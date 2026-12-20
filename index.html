@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mahad Mukhtar — beginner web developer and graphic and video editor. Explore selected projects, skills and creative work.">
+  <title>Mahad Mukhtar | Creative Portfolio</title>
+  <style>
+    :root{--bg:#080b14;--panel:#101727;--panel2:#141e31;--text:#eef3ff;--muted:#a6b2c8;--cyan:#55e6e0;--blue:#7297ff;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 80% 0%,#17264b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(8,11,20,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:800;letter-spacing:.04em}.brand span{color:var(--cyan)}
+    .links{display:flex;gap:23px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+    .links a:hover{color:var(--cyan)}
+    .hero{min-height:82vh;display:grid;align-items:center;padding:90px 0 70px}
+    .eyebrow{color:var(--cyan);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+    h1{font-size:clamp(2.8rem,7vw,5.7rem);line-height:1.04;letter-spacing:-.055em;margin:18px 0}
+    h1 span{background:linear-gradient(100deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:650px;color:var(--muted);font-size:1.12rem}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{padding:12px 20px;border-radius:10px;font-weight:750;border:1px solid var(--line);display:inline-block}
+    .primary{background:linear-gradient(100deg,var(--cyan),#8aa8ff);color:#07101b;border:0}
+    section{padding:76px 0;border-top:1px solid var(--line)}
+    .section-kicker{color:var(--cyan);font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800}
+    h2{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:8px 0 24px;letter-spacing:-.035em}
+    .muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(145deg,rgba(20,30,49,.94),rgba(12,18,31,.94));border:1px solid var(--line);border-radius:17px;padding:24px}
+    .card h3{margin:4px 0 8px}.tag{display:inline-block;color:var(--cyan);font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .about{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+    .skill-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .skill{background:#18243a;border:1px solid var(--line);padding:8px 13px;border-radius:99px;color:#dce7ff;font-size:.9rem}
+    .project{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#172d46,#171b35)}
+    .project .symbol{font-size:2.3rem;color:var(--cyan)}
+    .quote{font-size:1.05rem;color:#dbe5f8}
+    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+    footer{padding:28px 0;color:var(--muted);font-size:.88rem}
+    @media(max-width:760px){.links{gap:12px;font-size:.82rem}.about{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{min-height:70vh;padding-top:65px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">MAHAD<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" id="home">
+    <div>
+      <div class="eyebrow">Personal Portfolio · Creative & Technology</div>
+      <h1>Ideas into<br><span>digital experiences.</span></h1>
+      <p class="lead">I'm Mahad Mukhtar, a beginner web developer and graphic and video editor. I enjoy learning new technologies and creating clear, useful and engaging digital work.</p>
+      <div class="actions"><a class="btn primary" href="#gallery">Explore My Work</a><a class="btn" href="#contact">Contact Me</a></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div><div class="section-kicker">01 / About me</div><h2>Curious mind.<br>Creative approach.</h2>
+        <p class="muted">I am building my skills in web development, graphic design and video editing. I believe in continuous learning, practical projects and improving a little every day. This portfolio is where I share my progress and creative work.</p>
+      </div>
+      <div class="card"><span class="tag">Current focus</span><h3>Learning by creating</h3><p class="muted">Developing a foundation in HTML and CSS while exploring visual design and video editing workflows.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap"><div class="section-kicker">02 / Skills</div><h2>Tools & capabilities</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">Development</span><h3>Web Development</h3><p class="muted">Building the foundations of clean, responsive websites.</p><div class="skill-list"><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">Responsive Design</span></div></article>
+        <article class="card"><span class="tag">Visual design</span><h3>Graphic Design</h3><p class="muted">Creating visual content with attention to layout, color and clarity.</p><div class="skill-list"><span class="skill">Social Graphics</span><span class="skill">Photo Editing</span></div></article>
+        <article class="card"><span class="tag">Video</span><h3>Video Editing</h3><p class="muted">Editing video content and shaping ideas into engaging stories.</p><div class="skill-list"><span class="skill">Video Editing</span><span class="skill">Visual Storytelling</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap"><div class="section-kicker">03 / Selected work</div><h2>My gallery</h2><p class="muted">Replace these sample cards with screenshots, designs and videos from your own projects.</p>
+      <div class="grid">
+        <article class="card project"><div class="symbol">⌘</div><div><span class="tag">Web project</span><h3>Website Design</h3><p class="muted">Add a short description and a project link.</p></div></article>
+        <article class="card project"><div class="symbol">✳</div><div><span class="tag">Graphic design</span><h3>Creative Artwork</h3><p class="muted">Showcase a poster, social post or brand design.</p></div></article>
+        <article class="card project"><div class="symbol">▶</div><div><span class="tag">Video editing</span><h3>Video Production</h3><p class="muted">Add a video thumbnail and a link to your work.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="wrap"><div class="section-kicker">04 / Testimonials</div><h2>Kind words</h2>
+      <div class="card"><p class="quote">“Your feedback or a client's words can appear here.”</p><p class="muted">— Add a real client's name and role when you have permission to share it.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-box"><div><div class="section-kicker">05 / Contact</div><h2>Have a project in mind?</h2><p class="muted">I’m open to learning opportunities, collaboration and creative projects.</p><p><strong>Email:</strong> <a href="mailto:mahatt127@gmail.com">mahatt127@gmail.com</a></p></div><a class="btn primary" href="mailto:mahatt127@gmail.com?subject=Portfolio%20Inquiry">Send an Email ↗</a></div>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Mahad Mukhtar. Built with HTML & CSS.</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
