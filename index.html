@@ -3,19 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
   <meta name="description" content="Mahad Mukhtar Maxamuud — Computer Science student, Marketing Officer, Graphic Designer, Video Editor, and Technical Support portfolio and CV.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080b14'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%2355e6e0'%3EM%3C/text%3E%3C/svg%3E">
   <title>Mahad Mukhtar Maxamuud | Portfolio &amp; CV</title>
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #080b14;
-      --panel: #142039;
+      --bg-glow: #19284d;
+      --header-bg: rgba(8, 11, 20, 0.9);
+      --panel: #17243a;
       --panel-alt: #101727;
+      --surface-soft: rgba(20, 32, 57, 0.55);
+      --chip-bg: #1b2941;
       --text: #eef3ff;
       --muted: #aab6cc;
       --cyan: #55e6e0;
       --blue: #789cff;
-      --line: rgba(255, 255, 255, 0.11);
-      --line-strong: rgba(85, 230, 224, 0.32);
+      --btn-end: #91aaff;
+      --btn-ink: #07101b;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(85, 230, 224, 0.42);
+      --danger: #ff8c8c;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) {
+        --bg: #f4f7fc;
+        --bg-glow: #dbeafe;
+        --header-bg: rgba(244, 247, 252, 0.92);
+        --panel: #ffffff;
+        --panel-alt: #f8faff;
+        --surface-soft: rgba(255, 255, 255, 0.85);
+        --chip-bg: #e7eefb;
+        --text: #0f172a;
+        --muted: #475569;
+        --cyan: #0b7285;
+        --blue: #364fc7;
+        --btn-end: #364fc7;
+        --btn-ink: #ffffff;
+        --line: rgba(15, 23, 42, 0.12);
+        --line-strong: rgba(11, 114, 133, 0.48);
+        --danger: #b42318;
+        --shadow: 0 18px 46px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg: #f4f7fc;
+      --bg-glow: #dbeafe;
+      --header-bg: rgba(244, 247, 252, 0.92);
+      --panel: #ffffff;
+      --panel-alt: #f8faff;
+      --surface-soft: rgba(255, 255, 255, 0.85);
+      --chip-bg: #e7eefb;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0b7285;
+      --blue: #364fc7;
+      --btn-end: #364fc7;
+      --btn-ink: #ffffff;
+      --line: rgba(15, 23, 42, 0.12);
+      --line-strong: rgba(11, 114, 133, 0.48);
+      --danger: #b42318;
+      --shadow: 0 18px 46px rgba(15, 23, 42, 0.14);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
     }
 
     * {
@@ -23,7 +89,7 @@
     }
 
     html {
-      scroll-padding-top: 84px;
+      scroll-padding-top: 88px;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -34,10 +100,11 @@
 
     body {
       margin: 0;
-      background: radial-gradient(circle at 80% 0, #19284d 0, transparent 35%), var(--bg);
+      background: radial-gradient(circle at 80% 0, var(--bg-glow) 0, transparent 38%), var(--bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -45,7 +112,14 @@
       text-decoration: none;
     }
 
-    :where(a:any-link, button, summary):focus-visible {
+    button,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :where(a:any-link, button, summary, input, textarea):focus-visible {
       outline: 3px solid var(--cyan);
       outline-offset: 3px;
       border-radius: 6px;
@@ -67,10 +141,10 @@
       position: fixed;
       top: 12px;
       left: 12px;
-      z-index: 20;
+      z-index: 40;
       padding: 10px 16px;
       background: var(--cyan);
-      color: #07101b;
+      color: var(--btn-ink);
       font-weight: 700;
       border-radius: 8px;
     }
@@ -83,8 +157,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(8, 11, 20, 0.92);
+      z-index: 20;
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -94,7 +168,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -112,10 +193,11 @@
       margin: 0;
       padding: 0;
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       color: var(--muted);
       font-size: 0.92rem;
+      scroll-target-group: auto;
     }
 
     .links a {
@@ -123,11 +205,102 @@
       align-items: center;
       min-block-size: 32px;
       padding: 4px 2px;
-      transition: color 0.15s ease;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     .links a:hover {
       color: var(--cyan);
+    }
+
+    .links a:is(:target-current, .target-current) {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 38px;
+      min-block-size: 38px;
+      padding: 7px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--line-strong);
+      color: var(--cyan);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    /* Show sun in dark mode (click switches to light), moon in light mode. */
+    .icon-moon {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .icon-sun {
+        display: none;
+      }
+
+      :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .icon-moon {
+        display: block;
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .icon-sun {
+      display: none;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .icon-moon {
+      display: block;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-sun {
+      display: block;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .icon-moon {
+      display: none;
+    }
+
+    .scroll-progress {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .scroll-progress {
+        animation: grow-progress auto linear both;
+        animation-timeline: scroll(root);
+      }
     }
 
     .hero {
@@ -206,7 +379,7 @@
       border-radius: 26px;
       padding: 7px;
       background: linear-gradient(145deg, var(--cyan), var(--blue));
-      box-shadow: 0 24px 70px #0008;
+      box-shadow: var(--shadow);
     }
 
     .portrait {
@@ -235,7 +408,8 @@
       border: 1px solid var(--line);
       border-radius: 10px;
       font-weight: 700;
-      background: rgba(20, 32, 57, 0.55);
+      background: var(--surface-soft);
+      cursor: pointer;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
@@ -245,8 +419,8 @@
     }
 
     .primary {
-      background: linear-gradient(100deg, var(--cyan), #91aaff);
-      color: #07101b;
+      background: linear-gradient(100deg, var(--cyan), var(--btn-end));
+      color: var(--btn-ink);
       border: 0;
     }
 
@@ -257,6 +431,10 @@
     section {
       padding: 68px 0;
       border-top: 1px solid var(--line);
+    }
+
+    section:focus {
+      outline: none;
     }
 
     h2 {
@@ -277,7 +455,7 @@
     }
 
     .info-item {
-      background: linear-gradient(145deg, #17243a, var(--panel-alt));
+      background: linear-gradient(145deg, var(--panel), var(--panel-alt));
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 18px;
@@ -327,7 +505,7 @@
     }
 
     .card {
-      background: linear-gradient(145deg, #17243a, var(--panel-alt));
+      background: linear-gradient(145deg, var(--panel), var(--panel-alt));
       border: 1px solid var(--line);
       border-radius: 16px;
       padding: 24px;
@@ -381,7 +559,7 @@
 
     .cv-preview {
       margin-top: 20px;
-      background: linear-gradient(145deg, #17243a, var(--panel-alt));
+      background: linear-gradient(145deg, var(--panel), var(--panel-alt));
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
@@ -431,6 +609,51 @@
       display: block;
     }
 
+    .skills-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-block-size: 36px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: linear-gradient(100deg, var(--cyan), var(--btn-end));
+      color: var(--btn-ink);
+      border-color: transparent;
+    }
+
+    .skills-status {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -451,6 +674,15 @@
       grid-column: span 3;
     }
 
+    .skills-grid.is-filtered {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .skills-grid.is-filtered .card,
+    .skills-grid.is-filtered .card.wide {
+      grid-column: auto;
+    }
+
     .skills {
       list-style: none;
       padding: 0;
@@ -462,10 +694,10 @@
 
     .skill {
       padding: 6px 12px;
-      background: #1b2941;
+      background: var(--chip-bg);
       border: 1px solid var(--line);
       border-radius: 99px;
-      color: #dce7ff;
+      color: var(--text);
       font-size: 0.86rem;
     }
 
@@ -479,21 +711,186 @@
       line-height: 1.1;
     }
 
-    .contact {
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 10px;
       flex-wrap: wrap;
+      margin: 10px 0;
     }
 
-    .contact p {
-      margin: 8px 0;
-    }
-
-    .contact a:not(.btn):hover {
+    .contact-row a:not(.btn):hover {
       color: var(--cyan);
       text-decoration: underline;
+    }
+
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 30px;
+      min-block-size: 30px;
+      padding: 5px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-button:hover {
+      color: var(--cyan);
+      border-color: var(--line-strong);
+    }
+
+    .copy-button svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .copy-button .icon-check,
+    .copy-button[data-copied] .icon-copy {
+      display: none;
+    }
+
+    .copy-button[data-copied] .icon-check {
+      display: block;
+      color: var(--cyan);
+    }
+
+    .copy-button[data-failed] {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .copy-tip {
+      position: absolute;
+      inset-block-end: calc(100% + 6px);
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .copy-button[data-copied] + .copy-tip,
+    .copy-button[data-failed] + .copy-tip {
+      opacity: 1;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field-counter {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus-visible,
+    .field textarea:focus-visible {
+      border-color: var(--cyan);
+    }
+
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin: 0;
+      min-height: 1.4em;
+      font-size: 0.88rem;
+      color: var(--cyan);
+    }
+
+    .form-status.is-error {
+      color: var(--danger);
+    }
+
+    .back-to-top {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline-end: 20px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      border-radius: 99px;
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--cyan);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
     }
 
     footer {
@@ -503,9 +900,43 @@
       font-size: 0.88rem;
     }
 
+    /* Progressive scroll-reveal animations */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes card-reveal {
+          from {
+            opacity: 0.15;
+            transform: translateY(18px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .reveal {
+          animation: card-reveal auto ease-out both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 35%;
+        }
+      }
+
+      .reveal-ready {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+
+      .reveal-ready.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     @media (max-width: 860px) {
       .cv-grid,
-      .cv-meta {
+      .cv-meta,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
 
@@ -547,6 +978,72 @@
         flex-direction: column;
         gap: 8px;
       }
+
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media print {
+      header,
+      footer,
+      .actions,
+      .skills-toolbar,
+      .cv-preview,
+      #gallery,
+      .contact-form-card,
+      .copy,
+      .back-to-top,
+      .skip-link {
+        display: none !important;
+      }
+
+      body {
+        background: #fff !important;
+        color: #111 !important;
+      }
+
+      .card,
+      .info-item {
+        background: #fff !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+
+      .eyebrow,
+      .kicker,
+      .tag,
+      .cv-org,
+      h1 span {
+        color: #0b7285 !important;
+        background: none !important;
+      }
+
+      .muted,
+      .lead,
+      .cv-date,
+      .cv-bullets,
+      .cv-note {
+        color: #334155 !important;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 20px 0;
+      }
+
+      section {
+        padding: 24px 0;
+        border-top: 1px solid #cbd5e1;
+      }
+
+      .reveal,
+      .reveal-ready {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
     }
   </style>
 </head>
@@ -556,14 +1053,32 @@
   <header>
     <nav class="wrap" aria-label="Primary">
       <a class="brand" href="#home">MAHAD<span>.</span></a>
-      <ul class="links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#cv">CV</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul class="links" role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#cv">CV</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="true"
+          aria-label="Switch color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </nav>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content" tabindex="-1">
@@ -592,7 +1107,7 @@
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" tabindex="-1">
       <div class="wrap">
         <p class="kicker">01 / About me</p>
         <h2>Curious mind. Creative approach.</h2>
@@ -600,19 +1115,19 @@
           Motivated and versatile Computer Science student with experience in marketing and practical skills in graphic design, video editing, and technical support. Able to create visual content for brands and social media, edit a range of video formats, and troubleshoot common mobile-device and computer software issues. Brings customer communication, service promotion, and a willingness to learn and contribute effectively in a professional environment.
         </p>
         <dl class="info-list">
-          <div class="info-item">
+          <div class="info-item reveal">
             <dt>Location</dt>
             <dd>Somalia</dd>
           </div>
-          <div class="info-item">
+          <div class="info-item reveal">
             <dt>Phone</dt>
             <dd><a href="tel:+252617908718">0617908718</a></dd>
           </div>
-          <div class="info-item">
+          <div class="info-item reveal">
             <dt>Email</dt>
             <dd><a href="mailto:mahatt127@gmail.com">mahatt127@gmail.com</a></dd>
           </div>
-          <div class="info-item">
+          <div class="info-item reveal">
             <dt>Languages</dt>
             <dd>Somali (Native) · English (Intermediate)</dd>
           </div>
@@ -620,7 +1135,7 @@
       </div>
     </section>
 
-    <section id="cv">
+    <section id="cv" tabindex="-1">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -630,11 +1145,12 @@
           <div class="actions">
             <a class="btn primary" href="Mahad_Mukhtar_Professional_CV%20(2).pdf" download="Mahad_Mukhtar_Professional_CV.pdf">Download CV ↓</a>
             <a class="btn" href="Mahad_Mukhtar_Professional_CV%20(2).pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+            <button type="button" id="print-cv-btn" class="btn">Print CV</button>
           </div>
         </div>
 
         <div class="cv-grid">
-          <article class="card">
+          <article class="card reveal">
             <p class="tag">Work Experience</p>
             <div class="cv-entry cv-entry-first">
               <h3 class="cv-role">Marketing Officer</h3>
@@ -648,7 +1164,7 @@
             </div>
           </article>
 
-          <article class="card">
+          <article class="card reveal">
             <p class="tag">Education</p>
             <div class="cv-entry cv-entry-first">
               <h3 class="cv-role">Bachelor’s Studies in Computer Science</h3>
@@ -664,14 +1180,14 @@
         </div>
 
         <div class="cv-meta">
-          <article class="card">
+          <article class="card reveal">
             <p class="tag">Languages</p>
             <ul class="skills" role="list">
               <li class="skill">Somali – Native</li>
               <li class="skill">English – Intermediate</li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card reveal">
             <p class="tag">References</p>
             <p class="cv-note">References available upon request.</p>
           </article>
@@ -682,9 +1198,8 @@
           <div class="cv-preview-body">
             <iframe
               class="cv-frame"
-              src="Mahad_Mukhtar_Professional_CV%20(2).pdf"
+              data-src="Mahad_Mukhtar_Professional_CV%20(2).pdf"
               title="Mahad Mukhtar Maxamuud Curriculum Vitae (PDF)"
-              loading="lazy"
             ></iframe>
             <p class="muted cv-preview-note">
               If the PDF does not display in your browser, use
@@ -697,12 +1212,24 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" tabindex="-1">
       <div class="wrap">
         <p class="kicker">03 / Skills</p>
         <h2>Technical &amp; creative skills</h2>
+
+        <div class="skills-toolbar">
+          <div class="filter-bar" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+            <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">Video</button>
+            <button type="button" class="filter-btn" data-filter="development" aria-pressed="false">Development</button>
+            <button type="button" class="filter-btn" data-filter="support" aria-pressed="false">Tech Support</button>
+          </div>
+          <p id="skills-status" class="skills-status" role="status" aria-live="polite">Showing all 5 skill areas</p>
+        </div>
+
         <div class="skills-grid">
-          <article class="card">
+          <article class="card reveal" data-category="design">
             <p class="tag">Visual Design</p>
             <h3>Graphic Design</h3>
             <p class="muted">Logo design, posters, flyers, business cards, and social media graphics.</p>
@@ -713,7 +1240,7 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card reveal" data-category="video">
             <p class="tag">Video</p>
             <h3>Video Editing</h3>
             <p class="muted">Social media videos, vlogs, educational &amp; workplace videos, entertainment, short films, documentaries, and event videos.</p>
@@ -724,18 +1251,19 @@
             </ul>
           </article>
 
-          <article class="card">
+          <article class="card reveal" data-category="development">
             <p class="tag">Development</p>
             <h3>Web Development</h3>
             <p class="muted">Building clean, responsive foundational websites.</p>
             <ul class="skills" role="list">
               <li class="skill">HTML</li>
               <li class="skill">CSS (basic)</li>
+              <li class="skill">JavaScript</li>
               <li class="skill">Responsive Design</li>
             </ul>
           </article>
 
-          <article class="card wide">
+          <article class="card wide reveal" data-category="support">
             <p class="tag">Technical Support</p>
             <h3>Mobile Technical Support</h3>
             <p class="muted">Software installation, updates, factory reset, and mobile-device troubleshooting.</p>
@@ -747,7 +1275,7 @@
             </ul>
           </article>
 
-          <article class="card wide">
+          <article class="card wide reveal" data-category="support">
             <p class="tag">Technical Support</p>
             <h3>Computer Technical Support</h3>
             <p class="muted">Windows installation, driver and application installation, and software error troubleshooting.</p>
@@ -761,54 +1289,126 @@
       </div>
     </section>
 
-    <section id="gallery">
+    <section id="gallery" tabindex="-1">
       <div class="wrap">
         <p class="kicker">04 / Selected work</p>
         <h2>My creative work</h2>
         <p class="muted">Project samples will be added here. Replace these cards with your real designs and video links.</p>
         <div class="grid">
-          <article class="card project">
+          <article class="card project reveal">
             <div class="symbol" aria-hidden="true">✳</div>
             <p class="tag">Graphic design</p>
             <h3>Graphic Design Projects</h3>
             <p class="muted">Logos, posters, flyers, business cards, and social media graphics.</p>
           </article>
-          <article class="card project">
+          <article class="card project reveal">
             <div class="symbol" aria-hidden="true">▶</div>
             <p class="tag">Video editing</p>
             <h3>Video Editing Projects</h3>
             <p class="muted">Social media videos, vlogs, documentaries, short films, and event edits.</p>
           </article>
-          <article class="card project">
+          <article class="card project reveal">
             <div class="symbol" aria-hidden="true">⌘</div>
             <p class="tag">Web development</p>
             <h3>Website Projects</h3>
-            <p class="muted">Websites and front-end practice projects built with HTML &amp; CSS.</p>
+            <p class="muted">Websites and front-end practice projects built with HTML, CSS &amp; JavaScript.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="wrap contact">
+    <section id="contact" tabindex="-1">
+      <div class="wrap contact-grid">
         <div>
           <p class="kicker">05 / Contact</p>
           <h2>Let’s work together.</h2>
           <p class="muted">Open to learning opportunities, collaboration, and creative projects.</p>
-          <p><strong>Phone:</strong> <a href="tel:+252617908718">0617908718</a></p>
-          <p><strong>Email:</strong> <a href="mailto:mahatt127@gmail.com">mahatt127@gmail.com</a></p>
-          <p><strong>Location:</strong> Somalia</p>
+
+          <div class="contact-row">
+            <strong>Phone:</strong>
+            <a id="contact-phone" href="tel:+252617908718">0617908718</a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="contact-phone" aria-label="Copy phone number">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+
+          <div class="contact-row">
+            <strong>Email:</strong>
+            <a id="contact-email" href="mailto:mahatt127@gmail.com">mahatt127@gmail.com</a>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="contact-email" aria-label="Copy email address">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+
+          <div class="contact-row">
+            <strong>Location:</strong>
+            <span>Somalia</span>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="mailto:mahatt127@gmail.com?subject=Portfolio%20Inquiry">Send an Email ↗</a>
+            <a class="btn" href="Mahad_Mukhtar_Professional_CV%20(2).pdf" download="Mahad_Mukhtar_Professional_CV.pdf">Download CV ↓</a>
+          </div>
         </div>
-        <div class="actions actions-flush">
-          <a class="btn primary" href="mailto:mahatt127@gmail.com?subject=Portfolio%20Inquiry">Send an Email ↗</a>
-          <a class="btn" href="Mahad_Mukhtar_Professional_CV%20(2).pdf" download="Mahad_Mukhtar_Professional_CV.pdf">Download CV ↓</a>
-        </div>
+
+        <article class="card contact-form-card reveal">
+          <p class="tag">Quick Message</p>
+          <h3>Send a message draft</h3>
+          <form id="contact-form" class="contact-form">
+            <div class="field">
+              <label for="msg-name">Your name</label>
+              <input id="msg-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="msg-email">Your email</label>
+              <input id="msg-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <div class="field-head">
+                <label for="msg-body">Message</label>
+                <span id="msg-counter" class="field-counter">0 / 600</span>
+              </div>
+              <textarea id="msg-body" name="message" maxlength="600" required></textarea>
+            </div>
+            <div class="actions actions-flush">
+              <button type="submit" class="btn primary">Open in Email App ↗</button>
+              <button type="button" id="copy-draft-btn" class="btn">Copy Draft</button>
+            </div>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </article>
       </div>
     </section>
   </main>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"></path>
+    </svg>
+  </button>
+
   <footer>
-    <div class="wrap">© 2026 Mahad Mukhtar Maxamuud. Built with HTML &amp; CSS.</div>
+    <div class="wrap">© <span id="current-year">2026</span> Mahad Mukhtar Maxamuud. Built with HTML, CSS &amp; JavaScript.</div>
   </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
